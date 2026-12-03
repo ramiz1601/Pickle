@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif;
+
+  --color-forest-950: #0D261B;
+  --color-forest-900: #163B2A;
+  --color-forest-800: #1D4D36;
+  --color-forest-700: #246144;
+
+  --color-cream-50: #FCF9F2;
+  --color-cream-100: #FAF5EB;
+  --color-cream-200: #F2E7D3;
+  --color-cream-300: #E5D4B7;
+
+  --color-earth-950: #1E130C;
+  --color-earth-900: #2C1D13;
+  --color-earth-800: #3E2A1C;
+  --color-earth-700: #593E2B;
+  --color-earth-500: #8B6448;
+
+  --color-saffron-500: #D97724;
+  --color-saffron-600: #BA5F18;
+  --color-cap-yellow: #FACC15;
+  --color-brand-red: #B91C1C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #1E130C;
+    color: #1E130C;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.font-urdu {
+  font-family: var(--font-urdu);
+}
+
+/* Mist subtle drift animation for Scene 1 */
+@keyframes mistDrift {
+  0% {
+    transform: translate3d(-2%, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-2%, 0, 0) scale(1.03);
+  }
+}
+
+.animate-mist-drift {
+  animation: mistDrift 22s ease-in-out infinite;
+}
+
+/* Gentle candle/lantern ambient pulse for Scene 4 kitchen */
+@keyframes hearthGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+.animate-hearth-glow {
+  animation: hearthGlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mist-drift,
+  .animate-hearth-glow {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

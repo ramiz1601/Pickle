@@ -1,0 +1,6 @@
+{
+  "name": "New Noghor — Homemade Pickles from Chitral",
+  "description": "Authentic homemade pickles prepared personally in Chitral, Pakistan using ingredients grown in our home garden.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
